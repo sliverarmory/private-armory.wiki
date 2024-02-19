@@ -5,6 +5,7 @@ To ensure package integrity, packages hosted by the armory are signed. The armor
 * **AWS**: The signing key can be retrieved from AWS Secrets Manager. The key is not protected by a password.
 * **Hashicorp Vault**: The signing key can be retrieved from a Vault instance. The key is not protected by a password.
 
+# Providers
 ## Local Signing Key Provider
 The local signing key provider is suitable for single server armory installations. The key is generated during initial setup and is stored at `<armory-root>/private.key`. If you wish to put a password on the key, you can do so during initial setup. You will be asked for the password every time you start the server.
 
