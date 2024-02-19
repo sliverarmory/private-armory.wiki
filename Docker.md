@@ -1,7 +1,7 @@
 # Introduction
 The armory can be hosted through a Docker container and managed with Docker Compose. You can also use Podman and Podman Compose to run the armory container.
 
-## Building the Container
+# Building the Container
 There are no necessary edits to the Dockerfile to get started with the armory. There are options in the `docker-compose.yml` file you may want to change before building the container. The provided `docker-compose.yml` file looks like this:
 ```yaml
 version: "3.9"
