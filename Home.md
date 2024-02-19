@@ -1,1 +1,1 @@
-Welcome to the external-armory wiki!
+`external-armory` is an application for self-hosting Sliver armories. This wiki describes the setup and usage of `external-armory`.
