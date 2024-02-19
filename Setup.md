@@ -1,7 +1,7 @@
 # Introduction
 This page describes how to set up the armory server. The armory server can be run as a standalone executable or in a Docker container. Details on using the armory Docker container are [here](https://github.com/sliverarmory/external-armory/wiki/Docker).
 
-## Initial setup
+# Initial setup
 The armory can be set up via command line arguments, environment variables, or by answering a series of questions. The order of precedence is as follows:
 
 1. Command line arguments
@@ -18,7 +18,7 @@ When you run the armory executable for the first time, it will ask for any infor
 
 The configuration file is saved in `<armory-root>/config.json` after initial set up is complete. This file can be edited as necessary. Changes do not take effect until the server is restarted.
 
-## The configuration file
+# The configuration file
 A sample configuration file is shown below:
 ```json
 {
