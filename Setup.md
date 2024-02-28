@@ -130,7 +130,7 @@ A value in nanoseconds for the read and write timeouts, respectively, of request
 </td>
 <td>
 
-The source of the package signing key. The choices are `local`, `aws`, and `vault`. More information about signing providers is here: [Package Signing Providers](https://github.com/sliverarmory/external-armory/wiki/Package-Signing-Key-Providers)
+The source of the package signing key. The choices are `local`, `external`, `aws`, and `vault`. More information about signing providers is here: [Package Signing Providers](https://github.com/sliverarmory/external-armory/wiki/Package-Signing-Key-Providers)
 </td>
 </tr>
 
