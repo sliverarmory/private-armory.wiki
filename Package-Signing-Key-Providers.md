@@ -1,9 +1,10 @@
 # Introduction
-To ensure package integrity, packages hosted by the armory are signed. The armory supports three types of providers for the signing key:
+To ensure package integrity, packages hosted by the armory are signed. The armory supports four types of providers for the signing key:
 
 * **Local**: The key is saved locally in a file located in the armory root named `private.key`. It is optionally protected with a password.
 * **AWS**: The signing key can be retrieved from AWS Secrets Manager. The key is not protected by a password.
 * **Hashicorp Vault**: The signing key can be retrieved from a Vault instance. The key is not protected by a password.
+* **External**: The armory is not responsible for signing packages or the index. These tasks are handled by an external process. This could be useful for integration into a CI/CD pipeline where the CI/CD pipeline signs packages.
 
 # Providers
 ## Local Signing Key Provider
@@ -33,6 +34,8 @@ Private key:
 untrusted comment: minisign encrypted secret key
 RWRTY0IywqmY1jaObUzZYO5JeMWCvIaE0silteS6TRNp7mJ7p6oAAAACAAAAAAAAAEAAAAAAKMitUsEMB2rpk/zssoNOaIYqZFd5HXqDqX5aXf0sryn8Xk8pcHIEyNDvn5GaFBttn7HrXt9unTb9GrENfTwkXhPF4OHK0na7nIRmdtvy0+dnfw1EmIGpHvT3Y22U1P7/spYkdrA13og=
 ```
+
+**Do not use the `-p` option to set a password. Keys generated with a non-blank password will not work with the AWS signing key provider.**
 
 The entire content of the private key (both lines) needs to be stored in Secrets Manager. For example, through the management console, creating the secret for the signing key above would look like this:
 
@@ -75,6 +78,8 @@ Private key:
 untrusted comment: minisign encrypted secret key
 RWRTY0IywqmY1jaObUzZYO5JeMWCvIaE0silteS6TRNp7mJ7p6oAAAACAAAAAAAAAEAAAAAAKMitUsEMB2rpk/zssoNOaIYqZFd5HXqDqX5aXf0sryn8Xk8pcHIEyNDvn5GaFBttn7HrXt9unTb9GrENfTwkXhPF4OHK0na7nIRmdtvy0+dnfw1EmIGpHvT3Y22U1P7/spYkdrA13og=
 ```
+
+**Do not use the `-p` option to set a password. Keys generated with a non-blank password will not work with the Vault signing key provider.**
 
 The following section shows a sample set up in Vault. The path for the signing key will be `secrets/armory/signingkey`, and the signing key will be stored with a key of `key`.
 
@@ -147,3 +152,27 @@ secret_id_ttl         0s
 ```
 
 We now have all of the information that the signing key provider requires to use Vault. The URL, approle path, role ID, secret ID, and signing key path can be provided on the command line, through environment variables, or during initial setup.
+
+## External Signing Key Provider
+The external signing key provider relies on a separate process to take care of signing each package and the index. The provider requires the [Minisign](https://jedisct1.github.io/minisign/) public key that corresponds to the private key that the separate process is using to sign packages and the index. The public key can be provided:
+
+* During initial setup
+* Via the command line using the `--public-key` / `-K` option
+* Through the `ARMORY_EXTERNAL_PUBLIC_KEY` environment variable
+
+You can generate a key using the `genkey` subcommand. Optionally, you can use the `-f` option to output a file containing the private key and the `-p` option to encrypt the private key with a password:
+```
+./external-armory genkey -p
+
+[!] *** Keys generated with a non-blank password are not compatible with the AWS and Vault key providers *** [!] 
+
+? Private key password: ************************
+
+[*] Package signing key successfully generated:
+Public key:
+RWRid4fF95U4EFzMUx+IFHgAFPJhvHgnRO96xKEQ3cmUOcJ7IA/QAIWK
+
+Private key:
+untrusted comment: minisign encrypted secret key
+RWRTY0IyLUSA4jjB5OGIi+U26GRpX8Gv3iUsZJH0w7Pk58WjdDMAAAACAAAAAAAAAEAAAAAARTJirI2hMzXaQBS4MW22y/Ex3v64NXP0Sh8/Ou6JLFbIOW8gZuplftIQHvEuYz3okMS6sIn+dbr12z3NxF1/DeErRm4pqTF9oyDdgG3dJyay4018gGQ0sXa+vXlJLcNp70hZ58+gvbQ=
+```
