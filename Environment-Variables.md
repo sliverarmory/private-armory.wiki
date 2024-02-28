@@ -32,6 +32,11 @@ These environment variables can be used for configuring package signing key prov
 |`ARMORY_VAULT_APP_SECRET_ID`|The approle Secret ID for the approle|The approle secret ID GUID|
 |`ARMORY_VAULT_SIGNING_KEY_PATH`|The path to the secret containing the signing key along with the field name containing the key|If your key is stored in `secrets/armory/signingkey` under the field `key`, the value of this variable would be `secrets/armory/signingkey/key`|
 
+## External Package Signer
+|Name|Description|Expected Value|
+|----|-----------|--------------|
+|`ARMORY_EXTERNAL_PUBLIC_KEY`|The public key corresponding to a private key used by an external signer to sign packages.|The minisign public key string|
+
 ## Local file (`local`)
 |Name|Description|Expected Value|
 |----|-----------|--------------|
