@@ -10,7 +10,7 @@ The armory can be set up via command line arguments, environment variables, or b
 
 The server can be started by running it from the command line:
 ```bash
-./external-armory
+./armory-server
 ```
 Running the server with the `-h` option will show the various command line options you can use to configure the server. Even after initial setup, you can run the server with command line options and the values of those options will override whatever is in the configuration file for those options.
 
