@@ -24,7 +24,7 @@ This information can be supplied:
 
 Use of a password is not supported for keys retrieved from Secrets Manager. To generate a key, use the application's `genkey` command:
 ```
-./external-armory genkey
+./armory-server genkey
 
 [*] Package signing key successfully generated:
 Public key:
@@ -68,7 +68,7 @@ This information can be supplied to the provider through the following methods:
 
 Use of a password is not supported for keys retrieved from Vault. To generate a key, use the application's `genkey` command:
 ```
-./external-armory genkey -f signing.key
+./armory-server genkey -f signing.key
 
 [*] Package signing key successfully generated:
 Public key:
@@ -162,7 +162,7 @@ The external signing key provider relies on a separate process to take care of s
 
 You can generate a key using the `genkey` subcommand. Optionally, you can use the `-f` option to output a file containing the private key and the `-p` option to encrypt the private key with a password:
 ```
-./external-armory genkey -p
+./armory-server genkey -p
 
 [!] *** Keys generated with a non-blank password are not compatible with the AWS and Vault key providers *** [!] 
 
