@@ -14,12 +14,12 @@ The local signing key provider is suitable for single server armory installation
 The AWS signing key provider is ideal for deployments of the armory server in AWS. It supports retrieving a signing key from AWS Secrets Manager. If using this provider, ensure that the EC2 instance(s) running the armory has permission in IAM to access the key in Secrets Manager. Two pieces of information are required for this provider:
 
 1. The name of the secret in Secrets Manager
-2. The AWS region where the secret is stored. The default is `us-west-2`.
+2. The AWS region where the secret is stored.
 
 This information can be supplied:
 
 * During initial setup
-* Through the command line using the `--aws-key-name` or `-a` flags for the secret name and `--aws-region` or `-g` flags for the AWS region
+* Through the command line using the `-n` / `--signing-provider-options` flag. See the documentation for command line options for more information on the options to provide.
 * Via environment variables: `ARMORY_AWS_SIGNING_KEY` for the secret name and `ARMORY_AWS_REGION` for the AWS region
 
 Use of a password is not supported for keys retrieved from Secrets Manager. To generate a key, use the application's `genkey` command:
@@ -53,12 +53,7 @@ The Vault signing key provider supports retrieval of signing keys from a key-val
 This information can be supplied to the provider through the following methods:
 
 * During initial setup
-* Through the command line:
-  * `--vault-url` or `-u`: The location of the vault (URL)
-  * `--vault-approle-path` or `-L`: The approle path
-  * `--vault-role-id` or `-i`: The GUID for the approle Role ID
-  * `--vault-secret-id` or `-s`: The GUID for the approle Secret ID
-  * `--vault-path` or `-P`: The path to the signing key as described above
+* Through the command line using the `-n` / `--signing-provider-options` flag. See the command line options documentation for more information on the options.
 * Through environment variables
   * `ARMORY_VAULT_ADDR`: The location of the vault (URL)
   * `ARMORY_VAULT_APP_ROLE_PATH`: The approle path
@@ -154,10 +149,10 @@ secret_id_ttl         0s
 We now have all of the information that the signing key provider requires to use Vault. The URL, approle path, role ID, secret ID, and signing key path can be provided on the command line, through environment variables, or during initial setup.
 
 ## External Signing Key Provider
-The external signing key provider relies on a separate process to take care of signing each package and the index. The provider requires the [Minisign](https://jedisct1.github.io/minisign/) public key that corresponds to the private key that the separate process is using to sign packages and the index. The public key can be provided:
+The external signing key provider relies on a separate process to take care of signing each package and the index. The provider requires the [Minisign](https://jedisct1.github.io/minisign/) public key that corresponds to the private key that the separate process is using to sign packages and the index. Note that using the external signing key provider disables admin functions through the API. The public key can be provided:
 
 * During initial setup
-* Via the command line using the `--public-key` / `-K` option
+* Via the command line using the `-n` / `--signing-provider-options`: `-n public-key=<key>`
 * Through the `ARMORY_EXTERNAL_PUBLIC_KEY` environment variable
 
 You can generate a key using the `genkey` subcommand. Optionally, you can use the `-f` option to output a file containing the private key and the `-p` option to encrypt the private key with a password:
