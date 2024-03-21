@@ -180,6 +180,16 @@ The options for the supported storage providers are:
 <table>
 <tbody>
   <tr>
+    <th colspan="3">Global Options</th>
+  </tr>
+  <tr>
+    <td>
+
+`disable-refresh`</td>
+    <td>Auto refresh is enabled by default, but if you would like to disable it, set this option to `true` or `yes`.</td>
+    <td></td>
+  </tr>
+  <tr>
     <th colspan="3">
 
 AWS / S3 Storage Provider (`s3`)</th>
