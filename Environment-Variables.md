@@ -41,3 +41,4 @@ These environment variables can be used for configuring package signing key prov
 |Name|Description|Expected Value|
 |----|-----------|--------------|
 |`ARMORY_SIGNING_KEY_PASSWORD`|The password for the signing key|The password in quotes. If the password is blank, then use a pair of quotes with nothing in between them (`""`).|
+|`ARMORY_SIGNING_KEY`|The package signing key itself|The full content of the private key file used to sign packages.
