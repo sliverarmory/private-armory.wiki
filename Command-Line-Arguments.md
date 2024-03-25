@@ -121,12 +121,15 @@ The private key is always stored in the root directory and is named `private.key
 
 `file`</td>
     <td>A path to a key to use. This is only required if you want to use a key that is not in the default location (`<root_directory>/private.key`).</td>
+  <td></td>
   </tr>
   <tr>
      <td>
 
 `copy`</td>
      <td>Set this option to `yes` or `true` to copy the key specified by the `file` option to the storage provider, overwriting the existing key. This will require the package index to be refreshed.</td>
+  <td></td>
+  </tr>
   <tr>
     <th colspan="3">
 
