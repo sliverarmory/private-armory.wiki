@@ -10,7 +10,7 @@ The environment variables described here can be used at the command line, in scr
 |`ARMORY_DOMAIN_NAME`|The hostname or IP that clients will use to connect to this armory.|This must be filled in for containerized deployments of the armory.|
 |`ARMORY_AUTHENTICATION_ENABLED`|Indicates whether clients have to authenticate to the armory.|A value of `1` indicates that authentication is enabled. Any other value for this variable disables authentication.|
 |`ARMORY_TLS_ENABLED`|Indicates whether clients must connect to the armory over HTTPS.|A value of `1` indicates that TLS is enabled. Any other value for this variable disables TLS.|
-|`ARMORY_SIGNING_KEY_PROVIDER`|The source of the private signing key|One of `local`, `aws`, or `vault`. See the [Package Signing Key Providers](https://github.com/sliverarmory/external-armory/wiki/Package-Signing-Key-Providers) page for more info|
+|`ARMORY_SIGNING_KEY_PROVIDER`|The source of the private signing key|One of `local`, `external`, `aws`, or `vault`. See the [Package Signing Key Providers](https://github.com/sliverarmory/external-armory/wiki/Package-Signing-Key-Providers) page for more info|
 
 # Environment Variables for Package Signing Key Providers
 These environment variables can be used for configuring package signing key providers.
