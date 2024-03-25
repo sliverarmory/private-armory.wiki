@@ -121,7 +121,7 @@ The private key is always stored in the root directory and is named `private.key
 
 `file`</td>
     <td>A path to a key to use. This is only required if you want to use a key that is not in the default location (`<root_directory>/private.key`).</td>
-  <td></td>
+  <td>The path must be on a locally mounted filesystem.</td>
   </tr>
   <tr>
      <td>
