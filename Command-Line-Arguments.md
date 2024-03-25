@@ -265,6 +265,8 @@ The `index` subcommand is the same as the `refresh` command.
 
 The `package` subcommand requires a file to sign and a configuration file for the armory that will be serving the package. If you need to provide options for the storage provider that the configuration file is on, you can use the `-o` / `--storage-provider-options` flag to do that.
 
+If the configuration specifies that an external signing provider, you must specify an alternate signing provider using the command line or environment variables.
+
 # Refresh Command (`refresh`)
 The `refresh` command looks through the packages and bundles and refreshes the index. The `refresh` command has familiar flags:
 ```
