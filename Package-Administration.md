@@ -1,5 +1,5 @@
 # Introduction
-Packages can be administered by directly manipulating the package directories on the filesystem or through the API. When changes are made through the filesystem or API, the package index automatically refreshes.
+Packages can be administered by directly manipulating the package directories on the filesystem or through the API. When changes are made through the filesystem or API, the package index automatically refreshes if the backend supports it.
 
 # Administration Through the Filesystem
 Add, change, or delete packages from the `aliases` and `extensions` folders in the armory root, and changes will take effect immediately if automatic refreshing is enabled for the selected storage backend.
