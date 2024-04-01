@@ -2,7 +2,7 @@
 Packages can be administered by directly manipulating the package directories on the filesystem or through the API. When changes are made through the filesystem or API, the package index automatically refreshes.
 
 # Administration Through the Filesystem
-Add, change, or delete packages from the `aliases` and `extensions` folders in the armory root, and changes will take effect immediately.
+Add, change, or delete packages from the `aliases` and `extensions` folders in the armory root, and changes will take effect immediately if automatic refreshing is enabled for the selected storage backend.
 
 # Administration Through the API
 On initial setup, an admin token is generated and displayed to the user. This admin token is required to administer packages through the API. The requested operation is specified through the use of HTTP methods corresponding to the operation. The URL takes the same form as accessing package metadata.
